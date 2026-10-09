@@ -10,6 +10,7 @@ export const schema = defineSchema({
         { name: "summary", kind: "text", label: "Summary" },
         { name: "image", kind: "image", label: "Image" },
         { name: "body", kind: "richText", label: "Body" },
+        { name: "attachment", label: "Attachment", kind: "file" },
       ],
     },
   ],

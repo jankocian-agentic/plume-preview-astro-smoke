@@ -1,0 +1,22 @@
+---
+import { readCutover } from "../lib/plume-cutover";
+const result = await readCutover(true);
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Plume cutover acceptance</title>
+  </head>
+  <body>
+    <main>
+      <h1>Plume cutover acceptance</h1>
+      <p data-transport={result.transport}>{result.transport}</p>
+      <ul>{result.items.map((item) => <li data-record-id={item.id}>{item.data.title} — {item.data.summary}</li>)}</ul>
+      <p data-record-id="smoke-public">{result.item?.data.title ?? "Missing smoke-public"}</p>
+      <pre data-cutover-evidence>{JSON.stringify(result, null, 2)}</pre>
+    </main>
+  </body>
+</html>

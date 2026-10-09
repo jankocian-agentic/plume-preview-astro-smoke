@@ -2,7 +2,20 @@
   "name": "plume-preview-astro-smoke",
   "private": true,
   "type": "module",
-  "engines": {"node": "24"},
-  "scripts": {"dev": "astro dev"},
-  "dependencies": {"astro": "7.3.3"}
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "plume build -- astro build",
+    "start": "node dist/server/entry.mjs"
+  },
+  "dependencies": {
+    "astro": "7.3.3",
+    "@plume-press/sdk": "0.2.0",
+    "@astrojs/node": "11.1.6"
+  },
+  "devDependencies": {
+    "@plume-press/cli": "0.5.0"
+  }
 }
