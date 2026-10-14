@@ -6,10 +6,9 @@ import { schema } from "../../plume.schema";
 export async function createCutoverReader(pinned = false) {
   const binding = contentBindingSchema.parse(generatedBinding);
   const endpoint = process.env.PLUME_ENDPOINT || "https://app.plume.press";
-  const preview =
-    !!process.env.PLUME_READ_TOKEN || process.env.PLUME_PREVIEW === "true";
+  const preview = process.env.PLUME_PREVIEW === "true";
   const publicEndpoint =
-    process.env.PLUME_CONTENT_ENDPOINT || "https://content.plume.press";
+    process.env.PLUME_CONTENT_ENDPOINT || "https://cms.plume.press";
   const requests: string[] = [];
   const request: typeof globalThis.fetch = async (input, init) => {
     const url = new URL(
@@ -24,7 +23,6 @@ export async function createCutoverReader(pinned = false) {
         binding,
         endpoint,
         mode: "preview",
-        token: process.env.PLUME_READ_TOKEN,
         fetch: request,
       })
     : pinned
