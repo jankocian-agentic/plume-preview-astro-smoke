@@ -5,17 +5,22 @@
   "engines": {
     "node": "24"
   },
+  "imports": {
+    "#plume-delivery": {
+      "development": "./src/lib/private-delivery.ts",
+      "default": "./.plume/delivery.json"
+    }
+  },
   "scripts": {
     "dev": "astro dev",
-    "build": "plume build -- astro build",
-    "start": "node dist/server/entry.mjs"
+    "build": "plume build --delivery auto -- astro build"
   },
   "dependencies": {
-    "astro": "7.3.3",
-    "@plume-press/sdk": "^0.3.0",
-    "@astrojs/node": "11.1.6"
+    "@astrojs/vercel": "11.0.15",
+    "@plume-press/sdk": "0.4.0",
+    "astro": "7.3.3"
   },
   "devDependencies": {
-    "@plume-press/cli": "^0.6.0"
+    "@plume-press/cli": "0.8.1"
   }
 }

@@ -1,7 +1,13 @@
 ---
+import { serializeRenderEvidence } from "@plume-press/sdk";
 import { readCutover } from "../lib/plume-cutover";
 const result = await readCutover(false);
 Astro.response.headers.set("Cache-Control", "private, no-store");
+if (result.evidence)
+  Astro.response.headers.set(
+    "X-Plume-Render",
+    serializeRenderEvidence(result.evidence),
+  );
 ---
 <!doctype html>
 <html lang="en">
