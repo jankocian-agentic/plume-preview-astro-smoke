@@ -18,7 +18,7 @@ if (result.evidence)
   </head>
   <body>
     <main>
-      <h1>Plume cutover acceptance (preview F)</h1>
+      <h1>Plume cutover acceptance (preview F) QA</h1>
       <p data-transport={result.transport}>{result.transport}</p>
       <ul>{result.items.map((item) => <li data-record-id={item.id}>{item.data.title} — {item.data.summary}</li>)}</ul>
       <p data-record-id="smoke-public">{result.item?.data.title ?? "Missing smoke-public"}</p>
