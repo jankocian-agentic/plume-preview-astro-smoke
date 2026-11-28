@@ -21,6 +21,6 @@
     "astro": "7.3.3"
   },
   "devDependencies": {
-    "@plume-press/cli": "0.8.2"
+    "@plume-press/cli": "0.8.4"
   }
 }
