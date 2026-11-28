@@ -1,7 +1,6 @@
 import {
   createLatestPlume,
   createPlume,
-  createRenderEvidence,
 } from "@plume-press/sdk";
 import {
   contentBindingSchema,
@@ -52,7 +51,6 @@ export async function createCutoverReader(pinned = false) {
   };
 }
 
-/** One reader per render: its list/get and the render evidence share it. */
 export async function readCutover(pinned = false) {
   const { reader, requests, transport } = await createCutoverReader(pinned);
   const [listed, item] = await Promise.all([
@@ -65,8 +63,5 @@ export async function readCutover(pinned = false) {
     requests,
     items: listed.items,
     item,
-    evidence: descriptor
-      ? createRenderEvidence(reader, descriptor, pinned ? "static" : undefined)
-      : null,
   };
 }
