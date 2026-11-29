@@ -55,7 +55,7 @@ export async function readCutover(pinned = false) {
   const { reader, requests, transport } = await createCutoverReader(pinned);
   const [listed, item] = await Promise.all([
     reader.collection("posts").list({ limit: 10 }),
-    reader.collection("posts").get("01a2246e-14dd-7425-9825-c27f5f0304da"),
+    reader.collection("posts").get("content-g-timing"),
   ]);
   return {
     transport,
